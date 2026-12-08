@@ -45,7 +45,7 @@ services:
       - /tmp/.cache:noexec,nosuid,size=1g
 
   firecrawl:
-    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.886-production@sha256:4f1c7b47c0fdbe15278e2350648994a7c1cc63d3ac760c477fb8739b9dc05c72}
+    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.909-production@sha256:9960af1d6100c394cf1ff4dba5b9c5848576d3669a3845b8ac5241d42fa57dde}
     command: ["node", "dist/src/index.js"]
     environment:
       <<: *firecrawl-environment
@@ -69,7 +69,7 @@ services:
       - "127.0.0.1:${FIRECRAWL_PORT:-3002}:3002"
 
   firecrawl-worker:
-    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.886-production@sha256:4f1c7b47c0fdbe15278e2350648994a7c1cc63d3ac760c477fb8739b9dc05c72}
+    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.909-production@sha256:9960af1d6100c394cf1ff4dba5b9c5848576d3669a3845b8ac5241d42fa57dde}
     command: ["node", "dist/src/services/queue-worker.js"]
     environment:
       <<: *firecrawl-environment
@@ -84,7 +84,7 @@ services:
         condition: service_started
 
   firecrawl-nuq-worker:
-    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.886-production@sha256:4f1c7b47c0fdbe15278e2350648994a7c1cc63d3ac760c477fb8739b9dc05c72}
+    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.909-production@sha256:9960af1d6100c394cf1ff4dba5b9c5848576d3669a3845b8ac5241d42fa57dde}
     command: ["node", "dist/src/services/worker/nuq-worker.js"]
     environment:
       <<: *firecrawl-environment
@@ -99,7 +99,7 @@ services:
         condition: service_started
 
   firecrawl-nuq-prefetch-worker:
-    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.886-production@sha256:4f1c7b47c0fdbe15278e2350648994a7c1cc63d3ac760c477fb8739b9dc05c72}
+    image: ${FIRECRAWL_IMAGE:-ghcr.io/firecrawl/firecrawl:2.11.909-production@sha256:9960af1d6100c394cf1ff4dba5b9c5848576d3669a3845b8ac5241d42fa57dde}
     command: ["node", "dist/src/services/worker/nuq-prefetch-worker.js"]
     environment:
       <<: *firecrawl-environment
