@@ -1,6 +1,6 @@
 ARG VERSION=0.0.0.dev0
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 RUN apk add --no-cache ca-certificates dante-server iproute2 openvpn tini tinyproxy
 
